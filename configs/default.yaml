@@ -1,0 +1,39 @@
+# default config for book genre classifier
+
+data:
+  raw_path: data/booksummaries.txt
+  csv_path: data/books.csv
+  min_genre_count: 200       # drop genres with fewer books than this
+  max_genres: 8              # keep top-N most common genres
+  test_size: 0.2
+  random_state: 42
+
+text:
+  lowercase: true
+  remove_punct: true
+  remove_stopwords: true
+  lemmatize: true
+  min_length: 30             # drop descriptions shorter than this many chars
+
+vectorizer:
+  ngram_range: [1, 2]
+  min_df: 3
+  max_df: 0.9
+  max_features: 50000
+  sublinear_tf: true
+
+model:
+  type: linear_svc           # one of: linear_svc, logreg_ovr
+  C: 1.0
+  class_weight: balanced
+
+train:
+  cv_folds: 5
+  scoring: f1_macro
+  model_path: models/book_genre.joblib
+  vectorizer_path: models/vectorizer.joblib
+
+app:
+  host: 0.0.0.0
+  port: 5000
+  debug: false
