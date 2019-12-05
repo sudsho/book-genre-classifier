@@ -32,3 +32,21 @@ def load_raw(path):
     """Load the raw booksummaries.txt as a DataFrame."""
     df = pd.read_csv(path, sep="\t", header=None, names=COLUMNS, quoting=3)
     return df
+
+
+def pick_dominant_genre(genres):
+    """Take the first genre in the list as the label.
+
+    The dataset's genre lists are often messy (multiple labels) but the first
+    one is usually the most representative. This is a simplification.
+    """
+    if not genres:
+        return None
+    return genres[0]
+
+
+def filter_by_top_genres(df, max_genres=8, min_count=200):
+    """Keep only rows whose genre is in the top-N most frequent genres."""
+    counts = df["genre"].value_counts()
+    eligible = counts[counts >= min_count].head(max_genres).index.tolist()
+    return df[df["genre"].isin(eligible)].reset_index(drop=True)
