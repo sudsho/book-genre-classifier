@@ -3,8 +3,28 @@
 import re
 import string
 
+from nltk.corpus import stopwords
+from nltk.stem import WordNetLemmatizer
+
 
 PUNCT_TABLE = str.maketrans("", "", string.punctuation)
+
+_STOPWORDS = None
+_LEMMATIZER = None
+
+
+def _get_stopwords():
+    global _STOPWORDS
+    if _STOPWORDS is None:
+        _STOPWORDS = set(stopwords.words("english"))
+    return _STOPWORDS
+
+
+def _get_lemmatizer():
+    global _LEMMATIZER
+    if _LEMMATIZER is None:
+        _LEMMATIZER = WordNetLemmatizer()
+    return _LEMMATIZER
 
 
 def basic_clean(text):
@@ -15,3 +35,24 @@ def basic_clean(text):
     text = text.translate(PUNCT_TABLE)
     text = re.sub(r"\s+", " ", text).strip()
     return text
+
+
+def remove_stopwords(tokens):
+    sw = _get_stopwords()
+    return [t for t in tokens if t not in sw]
+
+
+def lemmatize(tokens):
+    lem = _get_lemmatizer()
+    return [lem.lemmatize(t) for t in tokens]
+
+
+def clean_text(text, do_stopwords=True, do_lemma=True):
+    """Full pipeline. Returns a cleaned string ready for the vectorizer."""
+    text = basic_clean(text)
+    tokens = text.split()
+    if do_stopwords:
+        tokens = remove_stopwords(tokens)
+    if do_lemma:
+        tokens = lemmatize(tokens)
+    return " ".join(tokens)
