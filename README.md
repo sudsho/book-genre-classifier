@@ -39,9 +39,9 @@ label.
 
 ## TODO
 
-- [ ] data loader
-- [ ] preprocessing
-- [ ] vectorizer
+- [x] data loader
+- [x] preprocessing
+- [x] vectorizer
 - [ ] training script with cross-val
 - [ ] flask app + form
 - [ ] tests
