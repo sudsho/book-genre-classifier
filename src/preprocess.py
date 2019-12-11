@@ -28,11 +28,12 @@ def _get_lemmatizer():
 
 
 def basic_clean(text):
-    """Lowercase, strip punctuation, collapse whitespace."""
+    """Lowercase, strip punctuation, collapse whitespace, drop digits."""
     if not isinstance(text, str):
         return ""
     text = text.lower()
     text = text.translate(PUNCT_TABLE)
+    text = re.sub(r"\d+", " ", text)
     text = re.sub(r"\s+", " ", text).strip()
     return text
 
@@ -47,7 +48,11 @@ def lemmatize(tokens):
     return [lem.lemmatize(t) for t in tokens]
 
 
-def clean_text(text, do_stopwords=True, do_lemma=True):
+def drop_short(tokens, min_len=2):
+    return [t for t in tokens if len(t) > min_len]
+
+
+def clean_text(text, do_stopwords=True, do_lemma=True, min_token_len=2):
     """Full pipeline. Returns a cleaned string ready for the vectorizer."""
     text = basic_clean(text)
     tokens = text.split()
@@ -55,4 +60,5 @@ def clean_text(text, do_stopwords=True, do_lemma=True):
         tokens = remove_stopwords(tokens)
     if do_lemma:
         tokens = lemmatize(tokens)
+    tokens = drop_short(tokens, min_len=min_token_len)
     return " ".join(tokens)
