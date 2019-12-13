@@ -30,12 +30,14 @@ Tab-separated file with these columns:
 
 ## Processed CSV
 
-`load_data.py` parses `booksummaries.txt`, extracts the dominant genre per
+`build_csv.py` parses `booksummaries.txt`, extracts the dominant genre per
 book, drops books with no genre or short summaries, and writes `books.csv`
 with columns `[title, author, description, genre]`.
 
-The processed CSV is checked in (it is small) so the train script just reads
-it directly.
+The `books.csv` checked into the repo is a tiny hand-picked sample (just enough
+to wire up the pipeline and run smoke tests). For real training, run
+`python -m src.build_csv --raw data/booksummaries.txt --out data/books.csv`
+to regenerate the full ~10k-row file.
 
 ## License
 
