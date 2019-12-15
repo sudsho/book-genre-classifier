@@ -10,9 +10,12 @@ __pycache__/
 .DS_Store
 *.log
 *.pkl
+*.joblib
 *.h5
 *.pt
 *.pth
+models/*
+!models/.gitkeep
 data/raw/
 data/processed/
 mlruns/
