@@ -17,15 +17,16 @@ text:
 
 vectorizer:
   ngram_range: [1, 2]
-  min_df: 3
+  min_df: 5
   max_df: 0.9
-  max_features: 50000
+  max_features: 80000
   sublinear_tf: true
 
 model:
   type: linear_svc           # one of: linear_svc, logreg_ovr
-  C: 1.0
+  C: 0.5
   class_weight: balanced
+  max_iter: 3000
 
 train:
   cv_folds: 5
