@@ -27,10 +27,14 @@ def _get_lemmatizer():
     return _LEMMATIZER
 
 
+_HTML_RE = re.compile(r"<[^>]+>")
+
+
 def basic_clean(text):
-    """Lowercase, strip punctuation, collapse whitespace, drop digits."""
+    """Lowercase, strip html, strip punctuation, collapse whitespace, drop digits."""
     if not isinstance(text, str):
         return ""
+    text = _HTML_RE.sub(" ", text)
     text = text.lower()
     text = text.translate(PUNCT_TABLE)
     text = re.sub(r"\d+", " ", text)
