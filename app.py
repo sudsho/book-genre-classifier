@@ -19,10 +19,13 @@ _predictor = None
 def get_predictor():
     global _predictor
     if _predictor is None:
-        _predictor = GenrePredictor(
-            cfg["train"]["model_path"],
-            cfg["train"]["vectorizer_path"],
-        )
+        mp = cfg["train"]["model_path"]
+        vp = cfg["train"]["vectorizer_path"]
+        if not os.path.exists(mp) or not os.path.exists(vp):
+            raise RuntimeError(
+                "model artifacts not found. run: python -m src.train --config %s" % CFG_PATH
+            )
+        _predictor = GenrePredictor(mp, vp)
     return _predictor
 
 
