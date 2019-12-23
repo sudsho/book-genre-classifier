@@ -18,12 +18,24 @@ COLUMNS = [
 
 
 def parse_genres(raw):
-    """Parse the freebase-style genre dict string into a list of genre names."""
-    if not raw or not isinstance(raw, str):
+    """Parse the freebase-style genre dict string into a list of genre names.
+
+    The raw field can be empty / nan / a JSON dict string. Some rows have
+    surrounding double quotes from the tab-separated dump and those need to
+    be stripped before json.loads can parse them.
+    """
+    if raw is None or not isinstance(raw, str):
         return []
+    raw = raw.strip()
+    if not raw:
+        return []
+    if raw.startswith('"') and raw.endswith('"'):
+        raw = raw[1:-1]
     try:
         d = json.loads(raw)
     except ValueError:
+        return []
+    if not isinstance(d, dict):
         return []
     return list(d.values())
 
