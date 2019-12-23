@@ -56,8 +56,8 @@ def drop_short(tokens, min_len=2):
     return [t for t in tokens if len(t) > min_len]
 
 
-def clean_text(text, do_stopwords=True, do_lemma=True, min_token_len=2):
-    """Full pipeline. Returns a cleaned string ready for the vectorizer."""
+def tokenize(text, do_stopwords=True, do_lemma=True, min_token_len=2):
+    """Lower-level: returns a list of tokens after the full cleaning pipeline."""
     text = basic_clean(text)
     tokens = text.split()
     if do_stopwords:
@@ -65,4 +65,9 @@ def clean_text(text, do_stopwords=True, do_lemma=True, min_token_len=2):
     if do_lemma:
         tokens = lemmatize(tokens)
     tokens = drop_short(tokens, min_len=min_token_len)
-    return " ".join(tokens)
+    return tokens
+
+
+def clean_text(text, do_stopwords=True, do_lemma=True, min_token_len=2):
+    """Full pipeline. Returns a cleaned string ready for the vectorizer."""
+    return " ".join(tokenize(text, do_stopwords, do_lemma, min_token_len))
