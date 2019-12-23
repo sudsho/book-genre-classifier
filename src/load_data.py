@@ -58,7 +58,12 @@ def pick_dominant_genre(genres):
 
 
 def filter_by_top_genres(df, max_genres=8, min_count=200):
-    """Keep only rows whose genre is in the top-N most frequent genres."""
-    counts = df["genre"].value_counts()
+    """Keep only rows whose genre is in the top-N most frequent genres.
+
+    Bug: previously called .head(max_genres) on the post-min_count series, which
+    silently kept genres in alphabetical order rather than count order. Now we
+    explicitly sort by count first.
+    """
+    counts = df["genre"].value_counts().sort_values(ascending=False)
     eligible = counts[counts >= min_count].head(max_genres).index.tolist()
     return df[df["genre"].isin(eligible)].reset_index(drop=True)
