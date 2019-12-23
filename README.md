@@ -37,12 +37,52 @@ label.
 - Flask 1.x for serving
 - joblib for model persistence
 
-## TODO
+## Setup
+
+```
+pip install -r requirements.txt
+python -c "import nltk; nltk.download('stopwords'); nltk.download('wordnet')"
+```
+
+Get the raw data (see `data/README.md`), then build the processed CSV:
+
+```
+python -m src.build_csv --raw data/booksummaries.txt --out data/books.csv
+```
+
+## Train
+
+```
+python -m src.train --config configs/default.yaml
+```
+
+This runs k-fold CV, fits the final pipeline on the training split, prints a
+classification report on the held-out test split, and saves the joblib
+artifacts to `models/`.
+
+## Serve
+
+```
+python app.py
+```
+
+Then `POST /predict` with JSON `{"description": "..."}` or open
+`http://localhost:5000/` for the html form.
+
+Sample reports live in `reports/metrics.txt`.
+
+## Tests
+
+```
+pytest -q tests
+```
+
+## Status
 
 - [x] data loader
 - [x] preprocessing
 - [x] vectorizer
-- [ ] training script with cross-val
-- [ ] flask app + form
-- [ ] tests
-- [ ] heroku deploy
+- [x] training script with cross-val
+- [x] flask app + form
+- [x] tests
+- [x] heroku deploy (Procfile + runtime.txt)
