@@ -1,4 +1,4 @@
-"""Inference helper. Loads the saved model + vectorizer and predicts a genre."""
+"""Inference helper. Loads the saved pipeline and predicts a genre."""
 
 import joblib
 
@@ -6,13 +6,15 @@ from src.preprocess import clean_text
 
 
 class GenrePredictor(object):
-    """Wrap the saved vectorizer and classifier for single-string prediction."""
+    """Wrap the saved TF-IDF + classifier pipeline for single-string prediction."""
 
-    def __init__(self, model_path, vectorizer_path):
+    def __init__(self, model_path, vectorizer_path=None):
+        # model_path holds the full sklearn Pipeline (tfidf + classifier), so it
+        # vectorizes internally. The separate vectorizer_path is kept for
+        # backward compatibility but is not used for prediction: applying the
+        # tfidf a second time here would double-vectorize and error.
         self.model = joblib.load(model_path)
-        self.vec = joblib.load(vectorizer_path)
 
     def predict(self, text):
         cleaned = clean_text(text)
-        X = self.vec.transform([cleaned])
-        return self.model.predict(X)[0]
+        return self.model.predict([cleaned])[0]
